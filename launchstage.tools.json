@@ -1,0 +1,1683 @@
+{
+  "name": "LaunchStage",
+  "version": 3,
+  "tools": [
+    {
+      "name": "loadDsl",
+      "description": "Validate and replace the open timeline. v1/v2 projects migrate; portable IR is v3.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "json": {
+            "oneOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8388608
+              }
+            ]
+          }
+        },
+        "required": [
+          "json"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "exportDsl",
+      "description": "Return a portable v3 Film object. Keep the local source media separately.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "applyPatch",
+      "description": "Apply one atomic JSON Patch list to the open document.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ops": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1000,
+            "items": {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "enum": [
+                    "test",
+                    "add",
+                    "replace",
+                    "remove"
+                  ]
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "value": {}
+              },
+              "required": [
+                "op",
+                "path"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "ops"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "addScene",
+      "description": "Append a validated scene; timing is in seconds.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "spec": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "kineticHook",
+                  "productStage",
+                  "bentoProof",
+                  "beforeAfter",
+                  "codeTerminal",
+                  "deviceFan3d",
+                  "socialProof",
+                  "pricingReveal",
+                  "ctaEndCard"
+                ]
+              },
+              "duration": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 30
+              },
+              "props": {
+                "type": "object",
+                "properties": {
+                  "signature": {
+                    "enum": [
+                      "classic",
+                      "omnibus_open",
+                      "titanium_reveal",
+                      "spatial_cards",
+                      "broadcast_split",
+                      "ceramic_study",
+                      "slow_coffee",
+                      "lantern_night",
+                      "field_notes_film",
+                      "beat_shape",
+                      "inspector_agent"
+                    ]
+                  },
+                  "three": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "model": {
+                            "enum": [
+                              "macbook",
+                              "iphone",
+                              "gallery",
+                              "broadcast",
+                              "glb",
+                              "off"
+                            ]
+                          },
+                          "assetId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 150,
+                            "pattern": "^[a-zA-Z0-9][\\w.:-]*$"
+                          },
+                          "lighting": {
+                            "enum": [
+                              "softbox",
+                              "rim",
+                              "golden",
+                              "neon",
+                              "daylight"
+                            ]
+                          },
+                          "camera": {
+                            "enum": [
+                              "apple_keynote_flyin",
+                              "lid_open_reveal",
+                              "hero_orbital_turntable",
+                              "low_angle_monolith",
+                              "3d_to_flat_dive",
+                              "manual"
+                            ]
+                          },
+                          "lens": {
+                            "type": "number",
+                            "minimum": 10,
+                            "maximum": 220
+                          },
+                          "finish": {
+                            "enum": [
+                              "silver",
+                              "black"
+                            ]
+                          },
+                          "fit": {
+                            "enum": [
+                              "contain",
+                              "cover"
+                            ]
+                          },
+                          "pathCurve": {
+                            "enum": [
+                              "continuous",
+                              "ease",
+                              "classic",
+                              "arc"
+                            ]
+                          },
+                          "orbit": {
+                            "type": "number",
+                            "minimum": -360,
+                            "maximum": 360
+                          },
+                          "dolly": {
+                            "type": "number",
+                            "minimum": -75,
+                            "maximum": 90
+                          },
+                          "roll": {
+                            "type": "number",
+                            "minimum": -180,
+                            "maximum": 180
+                          },
+                          "roughness": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "keyframes": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "time": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 30
+                                },
+                                "position": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "number"
+                                  },
+                                  "minItems": 3,
+                                  "maxItems": 3
+                                },
+                                "target": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "number"
+                                  },
+                                  "minItems": 3,
+                                  "maxItems": 3
+                                },
+                                "fov": {
+                                  "type": "number",
+                                  "minimum": 6,
+                                  "maximum": 100
+                                },
+                                "roll": {
+                                  "type": "number",
+                                  "minimum": -180,
+                                  "maximum": 180
+                                },
+                                "dolly": {
+                                  "type": "number",
+                                  "minimum": -75,
+                                  "maximum": 90
+                                },
+                                "orbit": {
+                                  "type": "number",
+                                  "minimum": -360,
+                                  "maximum": 360
+                                }
+                              },
+                              "required": [
+                                "time"
+                              ],
+                              "additionalProperties": true
+                            },
+                            "minItems": 0,
+                            "maxItems": 128
+                          },
+                          "subjectMove": {
+                            "enum": [
+                              "apple_keynote_flyin",
+                              "lid_open_reveal",
+                              "hero_orbital_turntable",
+                              "low_angle_monolith",
+                              "3d_to_flat_dive",
+                              "manual"
+                            ]
+                          },
+                          "tilt": {
+                            "type": "number",
+                            "minimum": -80,
+                            "maximum": 80
+                          },
+                          "aperture": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 16
+                          },
+                          "focus": {
+                            "type": "number",
+                            "minimum": -3,
+                            "maximum": 3
+                          },
+                          "shutter": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 360
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": true
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "nle": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "speed": {
+                            "type": "number",
+                            "minimum": 0.25,
+                            "maximum": 4
+                          },
+                          "ramp": {
+                            "enum": [
+                              "constant",
+                              "hero_slow_mo_dip",
+                              "fast_forward_dead_time",
+                              "beat_whip"
+                            ]
+                          },
+                          "freezeAt": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 86400
+                          },
+                          "sourceIn": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 86400
+                          },
+                          "inShift": {
+                            "type": "number",
+                            "minimum": -1.5,
+                            "maximum": 1.5
+                          },
+                          "outShift": {
+                            "type": "number",
+                            "minimum": -1.5,
+                            "maximum": 1.5
+                          },
+                          "map": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "duration": {
+                                  "type": "number",
+                                  "minimum": 1e-9,
+                                  "maximum": 30
+                                },
+                                "source": {
+                                  "type": "number",
+                                  "minimum": -86400,
+                                  "maximum": 86400
+                                },
+                                "rate": {
+                                  "type": "number",
+                                  "minimum": 0.25,
+                                  "maximum": 4
+                                }
+                              },
+                              "required": [
+                                "duration"
+                              ],
+                              "additionalProperties": true
+                            },
+                            "minItems": 0,
+                            "maxItems": 1024
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": true
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [],
+                "additionalProperties": true
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150,
+                "pattern": "^[a-zA-Z0-9][\\w.:-]*$"
+              },
+              "mediaId": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150,
+                    "pattern": "^[a-zA-Z0-9][\\w.:-]*$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "transition": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "whip_pan",
+                      "zoom_portal",
+                      "fluted_wipe",
+                      "spring_push",
+                      "smooth_fade",
+                      "prism_wipe",
+                      "match_cut"
+                    ]
+                  },
+                  "duration": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 2
+                  },
+                  "match": {
+                    "type": "object",
+                    "properties": {
+                      "from": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "type": "number",
+                            "minimum": 0.1,
+                            "maximum": 0.9
+                          },
+                          "y": {
+                            "type": "number",
+                            "minimum": 0.1,
+                            "maximum": 0.9
+                          },
+                          "scale": {
+                            "type": "number",
+                            "minimum": 0.85,
+                            "maximum": 1.18
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "to": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "type": "number",
+                            "minimum": 0.1,
+                            "maximum": 0.9
+                          },
+                          "y": {
+                            "type": "number",
+                            "minimum": 0.1,
+                            "maximum": 0.9
+                          },
+                          "scale": {
+                            "type": "number",
+                            "minimum": 0.85,
+                            "maximum": 1.18
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "from",
+                      "to"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "required": [
+          "spec"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "setThreeStage",
+      "description": "Enable a procedural or registered 3D model on the current or named scene.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "opts": {
+            "type": "object",
+            "properties": {
+              "model": {
+                "enum": [
+                  "macbook",
+                  "iphone",
+                  "gallery",
+                  "broadcast",
+                  "glb",
+                  "off"
+                ]
+              },
+              "sceneId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150,
+                "pattern": "^[a-zA-Z0-9][\\w.:-]*$"
+              },
+              "assetId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150,
+                "pattern": "^[a-zA-Z0-9][\\w.:-]*$"
+              },
+              "lighting": {
+                "enum": [
+                  "softbox",
+                  "rim",
+                  "golden",
+                  "neon",
+                  "daylight"
+                ]
+              },
+              "camera": {
+                "enum": [
+                  "apple_keynote_flyin",
+                  "lid_open_reveal",
+                  "hero_orbital_turntable",
+                  "low_angle_monolith",
+                  "3d_to_flat_dive",
+                  "manual"
+                ]
+              },
+              "lens": {
+                "type": "number",
+                "minimum": 10,
+                "maximum": 220
+              },
+              "finish": {
+                "enum": [
+                  "silver",
+                  "black"
+                ]
+              },
+              "fit": {
+                "enum": [
+                  "contain",
+                  "cover"
+                ]
+              },
+              "pathCurve": {
+                "enum": [
+                  "continuous",
+                  "ease",
+                  "classic",
+                  "arc"
+                ]
+              },
+              "orbit": {
+                "type": "number",
+                "minimum": -360,
+                "maximum": 360
+              },
+              "dolly": {
+                "type": "number",
+                "minimum": -75,
+                "maximum": 90
+              },
+              "roll": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "keyframes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "time": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 30
+                    },
+                    "position": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 3,
+                      "maxItems": 3
+                    },
+                    "target": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 3,
+                      "maxItems": 3
+                    },
+                    "fov": {
+                      "type": "number",
+                      "minimum": 6,
+                      "maximum": 100
+                    },
+                    "roll": {
+                      "type": "number",
+                      "minimum": -180,
+                      "maximum": 180
+                    },
+                    "dolly": {
+                      "type": "number",
+                      "minimum": -75,
+                      "maximum": 90
+                    },
+                    "orbit": {
+                      "type": "number",
+                      "minimum": -360,
+                      "maximum": 360
+                    }
+                  },
+                  "required": [
+                    "time"
+                  ],
+                  "additionalProperties": true
+                },
+                "minItems": 0,
+                "maxItems": 128
+              },
+              "subjectMove": {
+                "enum": [
+                  "apple_keynote_flyin",
+                  "lid_open_reveal",
+                  "hero_orbital_turntable",
+                  "low_angle_monolith",
+                  "3d_to_flat_dive",
+                  "manual"
+                ]
+              },
+              "tilt": {
+                "type": "number",
+                "minimum": -80,
+                "maximum": 80
+              },
+              "aperture": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 16
+              },
+              "focus": {
+                "type": "number",
+                "minimum": -3,
+                "maximum": 3
+              },
+              "shutter": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 360
+              }
+            }
+          }
+        },
+        "required": [
+          "opts"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "addShotTake",
+      "description": "Attach an image or video already in the local media pool.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "shotId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150,
+            "pattern": "^[a-zA-Z0-9][\\w.:-]*$"
+          },
+          "take": {
+            "type": "object",
+            "properties": {
+              "mediaId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150,
+                "pattern": "^[a-zA-Z0-9][\\w.:-]*$"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150,
+                "pattern": "^[a-zA-Z0-9][\\w.:-]*$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "moment": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 86400
+              },
+              "rating": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              }
+            },
+            "required": [
+              "mediaId"
+            ]
+          }
+        },
+        "required": [
+          "shotId",
+          "take"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "selectTake",
+      "description": "Swap the active take on a linked timeline shot.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "shotId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150,
+            "pattern": "^[a-zA-Z0-9][\\w.:-]*$"
+          },
+          "takeId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150,
+            "pattern": "^[a-zA-Z0-9][\\w.:-]*$"
+          }
+        },
+        "required": [
+          "shotId",
+          "takeId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "rateTake",
+      "description": "Score a take, or reset its rating to zero.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "shotId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150,
+            "pattern": "^[a-zA-Z0-9][\\w.:-]*$"
+          },
+          "takeId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150,
+            "pattern": "^[a-zA-Z0-9][\\w.:-]*$"
+          },
+          "rating": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          }
+        },
+        "required": [
+          "shotId",
+          "takeId",
+          "rating"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "applyJLCut",
+      "description": "Shift sound edges relative to visual in and out points, in seconds.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "clipId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150,
+            "pattern": "^[a-zA-Z0-9][\\w.:-]*$"
+          },
+          "inShift": {
+            "type": "number",
+            "minimum": -1.5,
+            "maximum": 1.5
+          },
+          "outShift": {
+            "type": "number",
+            "minimum": -1.5,
+            "maximum": 1.5
+          }
+        },
+        "required": [
+          "clipId",
+          "inShift",
+          "outShift"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "snapToBeat",
+      "description": "Analyze the current track and align cuts to detected beats.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "runMurchAudit",
+      "description": "Return editorial diagnostics; no objective score for story or emotion.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "runContinuityAudit",
+      "description": "Read-only review of marked screen directions, board order and take metadata. Does not analyze frames or verify that local files are present.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "generateFromScript",
+      "description": "Build a local timeline with a reusable shot list from a script.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30000
+          },
+          "opts": {
+            "type": "object",
+            "properties": {
+              "ratio": {
+                "enum": [
+                  "16:9",
+                  "9:16",
+                  "1:1"
+                ]
+              },
+              "bible": {
+                "type": "object",
+                "properties": {
+                  "characters": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 300
+                  },
+                  "environment": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 300
+                  },
+                  "lighting": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 300
+                  },
+                  "palette": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 300
+                  },
+                  "axis": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 300
+                  },
+                  "lens": {
+                    "type": "number",
+                    "minimum": 10,
+                    "maximum": 220
+                  }
+                },
+                "required": [],
+                "additionalProperties": true
+              },
+              "tone": {
+                "enum": [
+                  "keynote",
+                  "dev",
+                  "viral",
+                  "editorial"
+                ]
+              },
+              "brief": {
+                "type": "object",
+                "properties": {
+                  "viewer": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 220
+                  },
+                  "problem": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 220
+                  },
+                  "turn": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 220
+                  },
+                  "emotion": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 220
+                  },
+                  "framework": {
+                    "enum": [
+                      "sparkline",
+                      "demo",
+                      "viral",
+                      "cinema"
+                    ]
+                  },
+                  "proof": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 220
+                  },
+                  "how": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 220
+                  },
+                  "cta": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 220
+                  }
+                },
+                "required": [
+                  "viewer",
+                  "problem",
+                  "turn",
+                  "emotion"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "createAnimatic",
+      "description": "Create timed storyboard cards from viewer, problem, turn, emotion and framework.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brief": {
+            "type": "object",
+            "properties": {
+              "viewer": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 220
+              },
+              "problem": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 220
+              },
+              "turn": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 220
+              },
+              "emotion": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 220
+              },
+              "framework": {
+                "enum": [
+                  "sparkline",
+                  "demo",
+                  "viral",
+                  "cinema"
+                ]
+              },
+              "proof": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 220
+              },
+              "how": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 220
+              },
+              "cta": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 220
+              }
+            },
+            "required": [
+              "viewer",
+              "problem",
+              "turn",
+              "emotion"
+            ]
+          },
+          "opts": {
+            "type": "object",
+            "properties": {
+              "ratio": {
+                "enum": [
+                  "16:9",
+                  "9:16",
+                  "1:1"
+                ]
+              },
+              "bible": {
+                "type": "object",
+                "properties": {
+                  "characters": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 300
+                  },
+                  "environment": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 300
+                  },
+                  "lighting": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 300
+                  },
+                  "palette": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 300
+                  },
+                  "axis": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 300
+                  },
+                  "lens": {
+                    "type": "number",
+                    "minimum": 10,
+                    "maximum": 220
+                  }
+                },
+                "required": [],
+                "additionalProperties": true
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 220
+                },
+                "minItems": 0,
+                "maxItems": 6
+              }
+            }
+          }
+        },
+        "required": [
+          "brief"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "compilePrompt",
+      "description": "Compile the shot card and continuity bible locally. No provider request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "shotId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150,
+            "pattern": "^[a-zA-Z0-9][\\w.:-]*$"
+          },
+          "target": {
+            "enum": [
+              "veo",
+              "sora",
+              "kling",
+              "seedance",
+              "wan",
+              "runway",
+              "hailuo",
+              "luma",
+              "flux",
+              "midjourney",
+              "blender",
+              "comfy"
+            ]
+          }
+        },
+        "required": [
+          "shotId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "exportThumbnail",
+      "description": "Download an unwatermarked cover. Use resolution=hd (Free) or 4k (Pro only); review every masked source at the same aspect ratio.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "opts": {
+            "type": "object",
+            "properties": {
+              "template": {
+                "enum": [
+                  "object",
+                  "split",
+                  "metric",
+                  "editorial",
+                  "duel",
+                  "curiosity",
+                  "signature-hero",
+                  "signature-signal",
+                  "signature-editorial"
+                ]
+              },
+              "resolution": {
+                "enum": [
+                  "hd",
+                  "4k"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "ratio": {
+                "enum": [
+                  "16:9",
+                  "9:16"
+                ]
+              },
+              "time": {
+                "type": "number",
+                "minimum": 0
+              },
+              "compareTime": {
+                "type": "number",
+                "minimum": 0
+              },
+              "before": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 4096
+              },
+              "after": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 4096
+              },
+              "metric": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 4096
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "exportMaster",
+      "description": "Export the project. Browser capabilities choose the movie container. gif4k is Pro only, 16:9, 3840x2160 silent loop from playhead to 1 second or end, 8 frames/s. Pro cinema12/24/25 export the current native framing, including Cinema Scope/Flat and 4:5. Applies no implicit reframe.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "preset": {
+            "enum": [
+              "free720",
+              "free1080",
+              "pro1080",
+              "pro4k",
+              "pro4k30",
+              "batch",
+              "png",
+              "gif",
+              "gif4k",
+              "cinema12",
+              "cinema24",
+              "cinema25"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "runBatchFactory",
+      "description": "Pro only. Run sequential exports of up to 100 local variants.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000000
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 100,
+                "items": {
+                  "type": "object"
+                }
+              }
+            ]
+          },
+          "opts": {
+            "type": "object",
+            "properties": {
+              "preset": {
+                "enum": [
+                  "free720",
+                  "free1080",
+                  "pro1080",
+                  "pro4k",
+                  "pro4k30"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "rows"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listHistory",
+      "description": "List this session’s private edit summaries, newest first. Use current revision and edit id for a group rewind.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "opts": {
+            "type": "object",
+            "properties": {
+              "group": {
+                "type": "string",
+                "enum": [
+                  "color",
+                  "brand",
+                  "sound",
+                  "captions",
+                  "transitions"
+                ]
+              },
+              "offset": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 200
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "rewindHistory",
+      "description": "Restore the chosen settings to immediately before that edit, keeping cuts, media, masks and other groups. Undoable.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string",
+            "enum": [
+              "color",
+              "brand",
+              "sound",
+              "captions",
+              "transitions"
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "group",
+          "id",
+          "expectedRevision"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listBranches",
+      "description": "Read local branch metadata. Does not expose or switch to an earlier cut.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "forkBranch",
+      "description": "Save this project as a new IndexedDB version branch on this device. Include activeHead when forking an existing project.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "expectedHead": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "commitBranch",
+      "description": "Commit the active branch, conditional on its current revision.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "branchId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "expectedHead": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          }
+        },
+        "required": [
+          "branchId",
+          "expectedHead"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "exportInterop",
+      "description": "Return a text file with type and warnings. Editorial cuts omit rendering, protection and media. Masked OTIO/EDL requires explicit studio review.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "format": {
+            "type": "string",
+            "enum": [
+              "otio",
+              "edl",
+              "srt",
+              "vtt",
+              "markers"
+            ]
+          },
+          "fps": {
+            "type": "integer",
+            "enum": [
+              30,
+              60
+            ]
+          }
+        },
+        "required": [
+          "format"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "importInterop",
+      "description": "Import text. OTIO and EDL replace the timeline, relink media locally; cues/markers replace just their track. Masked editorial replacement requires studio review.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4194304
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "otio",
+              "edl",
+              "srt",
+              "vtt",
+              "markers"
+            ]
+          },
+          "fps": {
+            "type": "integer",
+            "enum": [
+              30,
+              60
+            ]
+          }
+        },
+        "required": [
+          "text",
+          "format"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listReviewMarkers",
+      "description": "Return timecoded review comments from this timeline.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "upsertReviewMarker",
+      "description": "Add a timecoded note in seconds or replace it by existing id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "time": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 15000
+              },
+              "duration": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 15000
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "note": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 4000
+              },
+              "color": {
+                "type": "string",
+                "enum": [
+                  "RED",
+                  "ORANGE",
+                  "YELLOW",
+                  "GREEN",
+                  "CYAN",
+                  "BLUE",
+                  "PURPLE",
+                  "MAGENTA",
+                  "PINK",
+                  "WHITE",
+                  "BLACK"
+                ]
+              }
+            },
+            "required": [
+              "time",
+              "title"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "marker"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "removeReviewMarker",
+      "description": "Delete a single review comment, never a privacy mark.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "applyStyle",
+      "description": "Restyle without changing timing by default. Accepts a local Style v1 document or one of six art directions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "preset": {
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "obsidian",
+                  "linear",
+                  "vercel",
+                  "kodak",
+                  "douyin",
+                  "komorebi"
+                ]
+              },
+              {
+                "type": "object"
+              }
+            ]
+          },
+          "pacing": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "preset"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "setShader",
+      "description": "Apply a validated point-color expression or pass null to remove it. No arbitrary GLSL, samplers or networking.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "shader": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "enum": [
+                      1
+                    ]
+                  },
+                  "source": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1400
+                  },
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "amount": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "source"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "shader"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "seek",
+      "description": "Pause, seek and render the requested time in seconds.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "t": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "t"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
